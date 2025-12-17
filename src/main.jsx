@@ -10,7 +10,7 @@ const initializeDefaultUsers = () => {
     const defaultUsers = [
       {
         id: '1',
-        name: 'Chandrasekar',
+        name: 'admin',
         email: 'test@example.com',
         password: 'password123',
         role: 'Learner',
