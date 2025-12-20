@@ -10,14 +10,14 @@ const initializeDefaultUsers = () => {
     const defaultUsers = [
       {
         id: '1',
-        name: 'Chandrasekar',
+        name: 'admin',
         email: 'test@example.com',
         password: 'password123',
         role: 'Learner',
         avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Chandrasekar',
         personalInfo: {
           phone: '123-456-7890',
-          dob: '1995-01-01',
+          dob: '2025-01-01',
           city: 'Bengaluru',
           country: 'India'
         },
