@@ -1,50 +1,75 @@
-import { FaCheckCircle, FaTrash } from 'react-icons/fa'
+import { useState } from 'react';
+import { Card, CardContent, Typography, IconButton, Box, TextField, Button } from '@mui/material';
+import { FaEdit, FaTrash, FaSave, FaTimes } from 'react-icons/fa';
+import { useTasks } from '../context/TaskContext';
 
-export default function TaskCard({ task, onComplete, onDelete, onClick }) {
+export default function TaskCard({ task }) {
+  const { editTask, deleteTask } = useTasks();
+  const [isEditing, setIsEditing] = useState(false);
+  const [editData, setEditData] = useState({ title: task.title, description: task.description });
+
+  const handleSave = () => {
+    if (!editData.title.trim()) return;
+    editTask(task.id, editData);
+    setIsEditing(false);
+  };
+
+  const handleCancel = () => {
+    setEditData({ title: task.title, description: task.description });
+    setIsEditing(false);
+  };
+
   return (
-    <div
-      className="bg-white p-4 rounded-lg shadow-md hover:shadow-lg transition-shadow border-l-4 border-purple-500 group cursor-pointer"
-      onClick={() => onClick(task)} // Make the whole card clickable
-    >
-      <div className="flex items-start justify-between gap-3">
-        <div className="flex-1 min-w-0">
-          <h3 className={`font-semibold text-gray-800 ${task.completed ? 'line-through text-gray-500' : ''}`}>
-            {task.title}
-          </h3>
-          <p className={`text-sm ${task.completed ? 'text-gray-400' : 'text-gray-600'}`}>
-            {task.description}
-          </p>
-          <div className="flex gap-2 mt-2">
-            <span className="text-xs px-2 py-1 bg-blue-100 text-blue-800 rounded">
-              {task.importance}
-            </span>
-            <span className="text-xs px-2 py-1 bg-orange-100 text-orange-800 rounded">
-              {task.urgency}
-            </span>
-          </div>
-        </div>
-
-        <div className="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-          <button
-            onClick={(e) => { e.stopPropagation(); onComplete(task.id); }} // Stop propagation to prevent card click
-            className={`p-2 rounded-lg transition-all ${
-              task.completed
-                ? 'bg-gray-300 text-gray-600'
-                : 'bg-green-500 hover:bg-green-600 text-white'
-            }`}
-            title={task.completed ? 'Undo' : 'Complete'}
-          >
-            <FaCheckCircle />
-          </button>
-          <button
-            onClick={(e) => { e.stopPropagation(); onDelete(task.id); }} // Stop propagation to prevent card click
-            className="p-2 bg-red-500 hover:bg-red-600 text-white rounded-lg transition-all"
-            title="Delete"
-          >
-            <FaTrash />
-          </button>
-        </div>
-      </div>
-    </div>
-  )
+    <Card sx={{ mb: 2, boxShadow: 2, borderRadius: 2 }}>
+      <CardContent>
+        {isEditing ? (
+          <Box display="flex" flexDirection="column" gap={2}>
+            <TextField
+              label="Task Title"
+              variant="outlined"
+              fullWidth
+              value={editData.title}
+              onChange={(e) => setEditData({ ...editData, title: e.target.value })}
+            />
+            <TextField
+              label="Description"
+              variant="outlined"
+              fullWidth
+              multiline
+              rows={3}
+              value={editData.description}
+              onChange={(e) => setEditData({ ...editData, description: e.target.value })}
+            />
+            <Box display="flex" justifyContent="flex-end" gap={1}>
+              <Button variant="outlined" color="secondary" startIcon={<FaTimes />} onClick={handleCancel}>
+                Cancel
+              </Button>
+              <Button variant="contained" color="primary" startIcon={<FaSave />} onClick={handleSave}>
+                Save
+              </Button>
+            </Box>
+          </Box>
+        ) : (
+          <Box display="flex" justifyContent="space-between" alignItems="flex-start">
+            <Box>
+              <Typography variant="h6" fontWeight="bold" gutterBottom>
+                {task.title}
+              </Typography>
+              <Typography variant="body2" color="text.secondary">
+                {task.description}
+              </Typography>
+            </Box>
+            <Box display="flex" gap={1}>
+              <IconButton color="primary" onClick={() => setIsEditing(true)} aria-label="Edit Task">
+                <FaEdit />
+              </IconButton>
+              <IconButton color="error" onClick={() => deleteTask(task.id)} aria-label="Delete Task">
+                <FaTrash />
+              </IconButton>
+            </Box>
+          </Box>
+        )}
+      </CardContent>
+    </Card>
+  );
 }

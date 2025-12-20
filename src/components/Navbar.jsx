@@ -28,6 +28,8 @@ const getGreeting = () => {
   return `${timeOfDay} ${icon} – Happy ${day}!`;
 };
 
+const daysOfWeek = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
 const CalendarPopup = () => {
   const [currentDate, setCurrentDate] = useState(new Date());
   const [view, setView] = useState('monthly');
@@ -37,8 +39,6 @@ const CalendarPopup = () => {
     const timer = setInterval(() => setTime(new Date()), 1000);
     return () => clearInterval(timer);
   }, []);
-
-  const daysOfWeek = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
   const monthGrid = useMemo(() => {
     const year = currentDate.getFullYear();
@@ -75,13 +75,13 @@ const CalendarPopup = () => {
   return (
     <div className="absolute right-0 top-full mt-2 bg-white rounded-xl shadow-lg p-4 w-72 z-50 border animate-fade-in-fast">
       <div className="flex justify-between items-center mb-3">
-        <button onClick={() => navigateDate(-1)} className="p-2 rounded-full hover:bg-gray-100"><FaChevronLeft size={12} /></button>
+        <button onClick={() => navigateDate(-1)} className="p-2 rounded-full hover:bg-gray-100" aria-label="Previous"><FaChevronLeft size={12} /></button>
         <div className="font-semibold text-gray-800 text-center">
             {view === 'monthly' 
                 ? currentDate.toLocaleString('default', { month: 'long', year: 'numeric' })
                 : `Week of ${weekGrid[0].getDate()} ${weekGrid[0].toLocaleString('default', { month: 'short' })}`}
         </div>
-        <button onClick={() => navigateDate(1)} className="p-2 rounded-full hover:bg-gray-100"><FaChevronRight size={12} /></button>
+        <button onClick={() => navigateDate(1)} className="p-2 rounded-full hover:bg-gray-100" aria-label="Next"><FaChevronRight size={12} /></button>
       </div>
 
       <div className="flex justify-center bg-gray-100 rounded-full p-1 mb-3">
@@ -143,7 +143,7 @@ export default function Navbar() {
     <nav ref={navbarRef} className="sticky top-0 z-50 bg-white/70 backdrop-blur border-b border-gray-200 px-5 h-20 flex items-center justify-between">
       
       <div className="relative">
-        <button onClick={() => handlePopupToggle('menu')} className={iconClass} title="Menu"><FaBars size={18} /></button>
+        <button onClick={() => handlePopupToggle('menu')} className={iconClass} title="Menu" aria-label="Toggle Menu"><FaBars size={18} /></button>
         {activePopup === 'menu' && (
           <div className="absolute top-full mt-2 bg-white rounded-xl shadow-lg w-40 py-2 z-50 border animate-fade-in-fast">
             {['dashboard', 'tasks', 'profile'].map(page => (
@@ -162,7 +162,7 @@ export default function Navbar() {
 
       <div className="flex items-center gap-6">
         <div className="relative group">
-            <button onClick={() => handlePopupToggle('calendar')} className={iconClass} title="Calendar"><FaCalendarAlt size={18} /></button>
+            <button onClick={() => handlePopupToggle('calendar')} className={iconClass} title="Calendar" aria-label="Toggle Calendar"><FaCalendarAlt size={18} /></button>
             <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-max bg-gray-200 text-black text-xs rounded-md px-3 py-1 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap animate-fade-in-fast">
                 {getGreeting()}
                 <div className="absolute bottom-full left-1/2 -translate-x-1/2 w-0 h-0 border-x-4 border-x-transparent border-b-4 border-b-gray-800"></div>
@@ -171,7 +171,7 @@ export default function Navbar() {
         </div>
         
         <div className="relative">
-          <button onClick={() => handlePopupToggle('profile')} className={iconClass} title="Profile"><FaUserCircle size={22} /></button>
+          <button onClick={() => handlePopupToggle('profile')} className={iconClass} title="Profile" aria-label="User Profile"><FaUserCircle size={22} /></button>
           {activePopup === 'profile' && (
             <div className="absolute right-0 top-full mt-2 bg-white rounded-xl shadow-lg w-48 py-2 z-50 border animate-fade-in-fast">
               <div className="px-4 py-2 border-b">
